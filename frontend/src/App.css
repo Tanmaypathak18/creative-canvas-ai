@@ -1,0 +1,198 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Modern Navigation Bar */
+.app-nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.875rem 5%;
+  box-sizing: border-box;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.app-nav-inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-brand {
+  font-weight: 800;
+  font-size: 1.375rem;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.025em;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-brand::before {
+  content: "✨";
+  font-size: 1.5rem;
+  -webkit-text-fill-color: initial;
+}
+
+/* Profile Menu */
+.profile-menu-root {
+  position: relative;
+}
+
+.profile-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+  padding: 0;
+}
+
+.profile-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.profile-button:active {
+  transform: translateY(0);
+}
+
+.profile-icon-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  font-size: 16px;
+}
+
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 240px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-xl);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.95);
+  pointer-events: none;
+  transition: all var(--transition-base);
+  z-index: 200;
+}
+
+.profile-menu-root.open .profile-dropdown {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.profile-dropdown .user-email {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-color);
+  word-break: break-word;
+}
+
+.profile-dropdown button {
+  width: 100%;
+  background: transparent;
+  color: var(--secondary);
+  border: 1px solid var(--border-color);
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.profile-dropdown button:hover {
+  background: rgba(236, 72, 153, 0.1);
+  border-color: var(--secondary);
+  transform: translateX(4px);
+}
+
+/* Guest badge shown in the nav when a guest session exists */
+.guest-badge {
+  background: linear-gradient(90deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08));
+  color: var(--text-primary);
+  border: 1px solid rgba(99,102,241,0.12);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  margin-right: var(--space-md);
+}
+
+/* Responsive Navigation */
+@media (max-width: 768px) {
+  .app-nav {
+    padding: 0.75rem 4%;
+  }
+  
+  .app-brand {
+    font-size: 1.125rem;
+  }
+  
+  .app-brand::before {
+    font-size: 1.25rem;
+  }
+  
+  .profile-button {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .profile-dropdown {
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-nav-inner {
+    gap: var(--space-md);
+  }
+  
+  .app-brand {
+    font-size: 1rem;
+  }
+  
+  .profile-button {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .profile-icon-glyph {
+    font-size: 14px;
+  }
+}
